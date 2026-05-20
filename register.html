@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SIT Cares Registration</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial, Helvetica, sans-serif;
+
+            background:#08111d;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            height:100vh;
+        }
+
+        .form-container{
+
+            width:400px;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        h2{
+
+            text-align:center;
+
+            margin-bottom:30px;
+
+            color:#08111d;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:20px;
+
+            border-radius:10px;
+
+            border:1px solid #ccc;
+
+            font-size:16px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#ff8c1a;
+
+            color:white;
+
+            font-size:17px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            background:#ffaa4d;
+        }
+
+        #thankYou{
+
+            display:none;
+
+            text-align:center;
+
+            margin-top:25px;
+
+            color:green;
+
+            font-weight:bold;
+
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Volunteer Registration</h2>
+
+    <form id="myForm">
+
+        <!-- NAME -->
+
+        <input
+            type="text"
+            id="Full Name"
+            placeholder="Full Name"
+            required
+        >
+
+        <!-- EMAIL -->
+
+        <input
+            type="text"
+            id="Phone number"
+            placeholder="Phone number"
+            required
+        >
+
+        <button type="submit">
+            Submit
+        </button>
+
+    </form>
+
+    <!-- THANK YOU MESSAGE -->
+
+    <div id="thankYou">
+        Your response has been recorded. Thank you for registering!
+    </div>
+
+</div>
+
+<script>
+
+document
+.getElementById("myForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const formData = new FormData();
+
+    /* NAME FIELD */
+
+    formData.append(
+        "entry.1877493628",
+        document.getElementById("name").value
+    );
+
+    /* EMAIL FIELD */
+
+    formData.append(
+        "entry.1237359969",
+        document.getElementById("email").value
+    );
+
+    fetch(
+
+        "https://docs.google.com/forms/d/e/1FAIpQLSeKqISa64KKEOvzQToXZeUiw5fXnwELbPUpgvrXgyl85zGJBw/formResponse",
+
+        {
+            method:"POST",
+            mode:"no-cors",
+            body:formData
+        }
+
+    )
+
+    .then(function(){
+
+        /* SHOW THANK YOU MESSAGE */
+
+        document
+        .getElementById("thankYou")
+        .style.display = "block";
+
+        /* CLEAR FORM */
+
+        document
+        .getElementById("myForm")
+        .reset();
+
+    })
+
+    .catch(function(){
+
+        alert("Something went wrong.");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
